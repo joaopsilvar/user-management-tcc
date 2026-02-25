@@ -1,0 +1,12 @@
+ßversion = 0.1
+
+[default.deploy.parameters]
+stack_name = "user-management"
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = [
+  "MongoDbHost=mongo-host",
+  "MongoDbPort=27017",
+  "MongoDbUser=root",
+  "MongoDbPassword=example"
+  "MongoDbName=user_management"
+]

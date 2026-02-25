@@ -1,0 +1,46 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: User Management API (AWS Lambda Powertools + MongoDB/Beanie)
+
+Parameters:
+  MongoDbHost:
+    Type: String
+  MongoDbPort:
+    Type: String
+  MongoDbUser:
+    Type: String
+  MongoDbPassword:
+    Type: String
+  MongoDbName:
+    Type: String
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+    MemorySize: 512
+    Environment:
+      Variables:
+        MONGODB_HOST: !Ref MongoDbHost
+        MONGODB_PORT: !Ref MongoDbPort
+        MONGODB_USER: !Ref MongoDbUser
+        MONGODB_PASSWORD: !Ref MongoDbPassword
+        MONGODB_DB_NAME: !Ref MongoDbName
+
+Resources:
+  UserManagementApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend
+      Handler: backend.src.main.lambda_handler
+      Events:
+        ApiProxy:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+        ApiRoot:
+          Type: Api
+          Properties:
+            Path: /
+            Method: ANY

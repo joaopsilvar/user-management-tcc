@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Serverless + MongoDB</p>
+          <h1>User & Task Manager</h1>
+        </div>
+        <div class="api-config">
+          <label for="apiBaseUrl">API Base URL</label>
+          <input id="apiBaseUrl" type="text" placeholder="http://localhost:3000/api/v1" />
+        </div>
+      </header>
+
+      <nav class="nav-tabs">
+        <button class="tab-button active" data-tab="home">Home</button>
+        <button class="tab-button" data-tab="users">Users</button>
+        <button class="tab-button" data-tab="tasks">Tasks</button>
+      </nav>
+
+      <section class="view active" id="view-home">
+        <div class="card-grid">
+          <article class="card metric-card">
+            <h3>Users</h3>
+            <p id="homeUsersCount">-</p>
+          </article>
+          <article class="card metric-card">
+            <h3>Tasks</h3>
+            <p id="homeTasksCount">-</p>
+          </article>
+          <article class="card metric-card">
+            <h3>Done</h3>
+            <p id="homeTasksDone">-</p>
+          </article>
+        </div>
+        <article class="card">
+          <div class="section-title">
+            <h2>Status das Tasks</h2>
+            <button id="refreshHome" class="btn subtle">Atualizar</button>
+          </div>
+          <div class="status-row">
+            <span>To do: <strong id="homeTodo">-</strong></span>
+            <span>In progress: <strong id="homeInProgress">-</strong></span>
+            <span>Done: <strong id="homeDone">-</strong></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-users">
+        <article class="card">
+          <div class="section-title">
+            <h2>Criar usuário</h2>
+          </div>
+          <form id="userForm" class="form-grid">
+            <input type="text" name="name" placeholder="Nome" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <select name="role" required>
+              <option value="member">Member</option>
+              <option value="manager">Manager</option>
+              <option value="admin">Admin</option>
+            </select>
+            <input type="text" name="permissions" placeholder="Permissões custom (csv opcional)" />
+            <button type="submit" class="btn primary">Salvar usuário</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-title">
+            <h2>Usuários</h2>
+            <button id="refreshUsers" class="btn subtle">Atualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Permissões</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <article class="card">
+          <div class="section-title">
+            <h2>Criar task</h2>
+          </div>
+          <form id="taskForm" class="form-grid">
+            <input type="text" name="title" placeholder="Título" required />
+            <input type="text" name="description" placeholder="Descrição" />
+            <select name="status" required>
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+            <input type="datetime-local" name="due_date" />
+            <select name="assigned_user_ids" id="taskAssignedUsers" multiple></select>
+            <button type="submit" class="btn primary">Salvar task</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-title">
+            <h2>Tasks</h2>
+            <button id="refreshTasks" class="btn subtle">Atualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Status</th>
+                  <th>Usuários</th>
+                  <th>Prazo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tasksTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <p id="appMessage" class="app-message"></p>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
